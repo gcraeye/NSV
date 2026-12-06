@@ -1,0 +1,9 @@
+{
+  "uid": "layer-1",
+  "name": "Network",
+  "type": "access-layer",
+  "implicit-cleanup-action": {
+    "name": "Drop",
+    "type": "RulebaseAction"
+  }
+}

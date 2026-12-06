@@ -1,0 +1,70 @@
+{
+  "total": 1,
+  "from": 1,
+  "to": 1,
+  "rulebase": [
+    {
+      "type": "access-section",
+      "uid": "section-web",
+      "name": "Web",
+      "rulebase": [
+        {
+          "type": "access-rule",
+          "uid": "rule-allow-web",
+          "name": "Allow web",
+          "source": ["uid-src-host"],
+          "destination": ["uid-web-servers"],
+          "service": ["uid-https"],
+          "action": "uid-action-accept",
+          "install-on": ["uid-policy-targets"],
+          "enabled": true,
+          "source-negate": false,
+          "destination-negate": false,
+          "service-negate": false
+        }
+      ]
+    }
+  ],
+  "objects-dictionary": {
+    "1": {
+      "uid": "uid-src-host",
+      "name": "src-host",
+      "type": "host",
+      "ipv4-address": "10.1.2.3"
+    },
+    "2": {
+      "uid": "uid-web-servers",
+      "name": "web-servers",
+      "type": "group",
+      "members": ["uid-host-web-1", "uid-host-web-2"]
+    },
+    "3": {
+      "uid": "uid-host-web-1",
+      "name": "web-1",
+      "type": "host",
+      "ipv4-address": "192.0.2.10"
+    },
+    "4": {
+      "uid": "uid-host-web-2",
+      "name": "web-2",
+      "type": "host",
+      "ipv4-address": "192.0.2.11"
+    },
+    "5": {
+      "uid": "uid-https",
+      "name": "https",
+      "type": "service-tcp",
+      "port": "443"
+    },
+    "6": {
+      "uid": "uid-action-accept",
+      "name": "Accept",
+      "type": "RulebaseAction"
+    },
+    "7": {
+      "uid": "uid-policy-targets",
+      "name": "Policy Targets",
+      "type": "CpmiAnyObject"
+    }
+  }
+}

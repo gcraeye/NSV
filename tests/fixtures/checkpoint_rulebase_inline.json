@@ -1,0 +1,70 @@
+{
+  "total": 3,
+  "from": 1,
+  "to": 3,
+  "rulebase": [
+    {
+      "type": "access-section",
+      "uid": "section-web",
+      "name": "Web",
+      "rulebase": [
+        {
+          "type": "access-rule",
+          "uid": "rule-allow-web",
+          "name": "Allow web",
+          "source": [
+            {"name": "src-host", "type": "host", "ipv4-address": "10.1.2.3"}
+          ],
+          "destination": [
+            {
+              "name": "web-servers",
+              "type": "group",
+              "members": [
+                {"name": "web-1", "type": "host", "ipv4-address": "192.0.2.10"},
+                {"name": "web-2", "type": "host", "ipv4-address": "192.0.2.11"}
+              ]
+            }
+          ],
+          "service": [{"name": "https", "type": "service-tcp", "port": "443"}],
+          "action": {"name": "Accept"},
+          "install-on": [{"name": "Policy Targets"}],
+          "enabled": true,
+          "source-negate": false,
+          "destination-negate": false,
+          "service-negate": false
+        }
+      ]
+    },
+    {
+      "type": "access-rule",
+      "uid": "rule-deny-ssh",
+      "name": "Deny SSH",
+      "source": [{"name": "Any", "type": "CpmiAnyObject"}],
+      "destination": [
+        {
+          "name": "web-servers",
+          "type": "group",
+          "members": [
+            {"name": "web-1", "type": "host", "ipv4-address": "192.0.2.10"},
+            {"name": "web-2", "type": "host", "ipv4-address": "192.0.2.11"}
+          ]
+        }
+      ],
+      "service": [{"name": "ssh", "type": "service-tcp", "port": "22"}],
+      "action": {"name": "Drop"},
+      "install-on": [{"name": "Policy Targets"}],
+      "enabled": true
+    },
+    {
+      "type": "access-rule",
+      "uid": "rule-cleanup",
+      "name": "Cleanup rule",
+      "source": [{"name": "Any", "type": "CpmiAnyObject"}],
+      "destination": [{"name": "Any", "type": "CpmiAnyObject"}],
+      "service": [{"name": "Any", "type": "CpmiAnyObject"}],
+      "action": {"name": "Drop"},
+      "install-on": [{"name": "Policy Targets"}],
+      "enabled": true
+    }
+  ]
+}
